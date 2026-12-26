@@ -51,6 +51,7 @@ Copy `references/assets_manifest.example.json` to `assets/assets_manifest.json` 
 - **No primitive-box placeholder furniture:** Never build standard desks, chairs, bookcases, lamps, doors, or fireplaces out of raw `box`/`cylinder` primitives when a matching CC0 `.glb` exists. Reserve PlayCanvas primitives strictly for:
   1. **Room architecture shells** (floors, cutaway walls, baseboards, plinth rims, window frames) — **which must use subtle procedural or CC0 surface textures** (wood planks, plaster, woven rug), never flat untextured plastic slabs.
   2. **Bespoke moving puzzle mechanisms and `DynamicTextureSurface` clue panels** (orrery rings, carillon bells, valve manifolds, astrolabe dials, switchboard tiles, keypad readouts) mounted onto or into the CC0 `.glb` furniture.
+- **No Orphaned Legacy Primitives on Swapped Props:** When replacing a primitive prop with a CC0 `.glb`, delete legacy decorative/indicator primitives (old lamp bulbs, knobs, legs, shelves) if the `.glb` already models that sub-part; bind dynamic visuals directly to the `.glb` sub-mesh slot or anchor attached puzzle hardware to the measured sub-mesh AABB inside the `.glb`'s rotated local frame.
 - **Manifest Schema:** Every character and furniture entry in `assets/assets_manifest.json` must declare `"source": "cc0-glb"`, `"license": "CC0"`, `"pack"`, and `"file"`. Reserve `"source": "procedural-mechanism"` solely for custom animated puzzle hardware.
 
 ### Ergonomic Furniture & Sightline Rules
