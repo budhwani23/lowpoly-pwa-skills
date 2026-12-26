@@ -4,7 +4,10 @@
   "notes": "Starter manifest for 3rd-person low-poly Escape Room PWAs. Calibrate scale, groundOffsetY, and yawOffsetDeg using inspect-glb and calibrate-model before placing props in PlayCanvas.",
   "character": {
     "id": "player_01",
-    "file": "assets/models/player_01.glb",
+    "source": "cc0-glb",
+    "license": "CC0",
+    "pack": "Quaternius Ultimate Modular Men",
+    "file": "public/models/player_01.glb",
     "role": "character",
     "targetHeightMeters": 1.7,
     "collider": {
@@ -21,7 +24,10 @@
   "props": [
     {
       "id": "desk_01",
-      "file": "assets/models/desk_01.glb",
+      "source": "cc0-glb",
+      "license": "CC0",
+      "pack": "Kenney Furniture Kit",
+      "file": "public/models/props/desk_01.glb",
       "role": "furniture",
       "mechanic": null,
       "staticBatch": true,
@@ -45,7 +51,7 @@
     },
     {
       "id": "drawer_01",
-      "file": "assets/models/drawer_01.glb",
+      "source": "procedural-mechanism",
       "role": "interactable",
       "mechanic": "SlidingDrawer",
       "staticBatch": false,
@@ -69,7 +75,7 @@
     },
     {
       "id": "safe_01",
-      "file": "assets/models/safe_01.glb",
+      "source": "procedural-mechanism",
       "role": "interactable",
       "mechanic": "KeypadLock",
       "staticBatch": false,
@@ -93,7 +99,10 @@
     },
     {
       "id": "door_01",
-      "file": "assets/models/door_01.glb",
+      "source": "cc0-glb",
+      "license": "CC0",
+      "pack": "Quaternius House Interior Pack",
+      "file": "public/models/props/door_01.glb",
       "role": "exit",
       "mechanic": "KeyLock",
       "staticBatch": false,

@@ -31,8 +31,9 @@ Build a new 3rd-person low-poly Escape Room PWA in PlayCanvas using the installe
      - Author `design/coop_puzzle_graph.json`, run `node .agents/skills/escape-room-coop-offline/scripts/validate-coop-graph.mjs design/coop_puzzle_graph.json`, and fix errors until it exits `0`.
    - **Do not write PlayCanvas gameplay code until the mode's validator exits `0`.**
 
-3. **Audio Sourcing & Cleaning (Freesound MCP + `clean-audio.mjs`)**:
-   - Configure `.agents/mcp_config.json` from `playcanvas-pwa-polish`'s `references/mcp_config.windows.json` or `references/mcp_config.unix.json` using `${FREESOUND_API_KEY}`.
+3. **CC0 3D Asset & Audio Sourcing (Before Scene Code)**:
+   - **3D Models (CC0-First Gate):** Pull matching, self-contained **CC0 1.0 `.glb`** models FIRST (Quaternius / Kenney / KayKit / Poly Pizza) for the character **and** all standard furniture/decor (`desks`, `chairs`, `armchairs`, `stools`, `benches`, `bookcases`, `side tables`, `lamps`, `fireplaces`, `doors`, `plants`, `books`, `chests`). Keep total prop `.glb` size lean (`< 2 MB`), record sources in `public/models/props/CC0_SOURCES.json`, and reserve PlayCanvas primitives strictly for textured room shells and custom moving puzzle mechanisms.
+   - **Audio (Freesound MCP + `clean-audio.mjs`):** Configure `.agents/mcp_config.json` from `playcanvas-pwa-polish`'s `references/mcp_config.windows.json` or `references/mcp_config.unix.json` using `${FREESOUND_API_KEY}`.
    - Use the `freesound` MCP server following `playcanvas-pwa-polish`: `license: CC0` (or `CC-BY` with `writeFiles: true`), `minRating: 4`, SFX `0.2s–2.5s` (`singleEvent: true`), ambience `10s–30s` (`loop: true`).
    - Download preview `.mp3` clips to `assets/audio/raw/` (gitignored).
    - Run `node .agents/skills/playcanvas-pwa-polish/scripts/clean-audio.mjs` to generate normalized mono `96k` `.mp3` files in `assets/audio/`, and expose final clips under `public/audio/` for relative runtime loading (`./audio/<name>.mp3`).

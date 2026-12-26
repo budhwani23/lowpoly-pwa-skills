@@ -1,6 +1,6 @@
 ---
 name: escape-room-architect
-description: Design original 3rd-person escape room themes, 4-wall cutaway diorama architecture (6.5–8 m, 360° auto-cutaway), semantic spatial room layouts (design/room.json), flush wall-facing furniture ergonomics, sightline rules, and starter asset manifests before selecting Solo or Co-op puzzle mode.
+description: Design original 3rd-person escape room themes, 4-wall cutaway diorama architecture (6.5–8 m, 360° auto-cutaway), CC0-first 3D GLB asset sourcing, semantic spatial room layouts (design/room.json), flush wall-facing furniture ergonomics, sightline rules, and starter asset manifests before selecting Solo or Co-op puzzle mode.
 ---
 
 # Escape Room Architect
@@ -39,6 +39,19 @@ Use this skill at the start of **every** escape room project — **Solo or 2-Pla
 ## Phase 3: Semantic Spatial Layout (`design/room.json`) & Ergonomic Rules
 
 Copy `references/assets_manifest.example.json` to `assets/assets_manifest.json` as a starter schema for character and prop calibration metadata. Express every placement using semantic anchors (`floor`, `onTopOf`, `wall`) relative to room dimensions (`ROOM_HALF`) and measured AABBs — **never hardcode guessed Y heights or drift-prone world offsets**.
+
+### CC0-First 3D Asset Sourcing Rule (No Primitive-Box Furniture)
+
+- **Pull real CC0 1.0 `.glb` models FIRST** for the player character **and** all standard room furniture and decor (desks, chairs, armchairs, stools, benches, bookcases, cabinets, side tables, nightstands, lamps, fireplaces, doors, plants, books, chests).
+- **Vetted zero-login CC0 low-poly sources** that match stylistically:
+  - **Quaternius** — `Ultimate Modular Men/Women` (characters), `House Interior Pack`, `Modular Dungeon Pack`, `Medieval Village Pack` (furniture & interior props)
+  - **Kenney** — `Furniture Kit`, `Retro Urban` / `Sci-Fi Kits` (clean crisp low-poly furniture)
+  - **KayKit** — `Adventurers`, `Dungeon Remastered` (stylized characters & dungeon props)
+  - **Poly Pizza** — filter strictly to `CC0` license
+- **No primitive-box placeholder furniture:** Never build standard desks, chairs, bookcases, lamps, doors, or fireplaces out of raw `box`/`cylinder` primitives when a matching CC0 `.glb` exists. Reserve PlayCanvas primitives strictly for:
+  1. **Room architecture shells** (floors, cutaway walls, baseboards, plinth rims, window frames) — **which must use subtle procedural or CC0 surface textures** (wood planks, plaster, woven rug), never flat untextured plastic slabs.
+  2. **Bespoke moving puzzle mechanisms and `DynamicTextureSurface` clue panels** (orrery rings, carillon bells, valve manifolds, astrolabe dials, switchboard tiles, keypad readouts) mounted onto or into the CC0 `.glb` furniture.
+- **Manifest Schema:** Every character and furniture entry in `assets/assets_manifest.json` must declare `"source": "cc0-glb"`, `"license": "CC0"`, `"pack"`, and `"file"`. Reserve `"source": "procedural-mechanism"` solely for custom animated puzzle hardware.
 
 ### Ergonomic Furniture & Sightline Rules
 

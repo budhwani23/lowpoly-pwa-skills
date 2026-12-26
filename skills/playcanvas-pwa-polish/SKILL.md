@@ -16,6 +16,15 @@ Apply these rules whenever assembling, lighting, adding audio to, or optimizing 
   - `wall`: position along the wall plane, then offset inward along the wall normal by `childHalfExtent` along that axis plus `inset`
 - Recompute colliders from the final calibrated `aabb` bounds.
 
+## 1b. CC0 Prop GLB Calibration, Material Cohesion & Surface Polish
+
+- **Self-Contained Low-Poly Check:** Before committing any downloaded CC0 `.glb`, verify it is binary GLB v2 with `0` external `images[].uri` / `buffers[].uri`, no unsupported compression extensions, lean primitive count (`1–5` primitives per furniture prop), and mobile-friendly total bundle size (`< 2 MB` across all shared prop `.glb`s so PWA Service Worker precaching stays fast).
+- **Exact Bounds & 3-Level Wrapper (`calibrate-model`):** Run an `inspect-glb` vertex bounds pass (accounting for node hierarchy transforms) to record exact `min`, `max`, `dims`, and `center`. Instantiate via a 3-level wrapper (`root -> Prop_Yaw -> Prop_Model` scaled and translated by `[-centerX * sx, -minY * sy, -centerZ * sz]`) so floor furniture lands strictly at `minY === 0` and tabletop surfaces hit their documented height.
+- **Draw-Call & Shadow Discipline:** Keep total draw calls `< 120` across all 360° orbit quadrants by setting `castShadows: false` on small, flush, wall-mounted, or recessed CC0 prop details (books, plants, desk lamps, fireplaces, small chests) while keeping hero furniture shadow-casting.
+- **Material & Palette Cohesion:** Remap generic GLB material slots (e.g., `wood`, `metal`, `carpet`, `Wood`, `Cushin`) onto the scene's cohesive material palette when differentiating themes or twin co-op rooms, avoiding unmanaged per-instance material leaks.
+- **Textured Room Shells (No Flat Plastic):** Generate lightweight procedural canvas textures (`256×256` hardwood planks, subtle mottled plaster walls, woven rug patterns, wood grain) with `ADDRESS_REPEAT`, mipmaps, and `anisotropy: 4` for room shell floors, walls, and rugs — zero external requests and zero extra draw calls.
+- **Source Attribution & Automated Existence Gate:** Save pack, author, `CC0 1.0` license, and URL metadata in `public/models/props/CC0_SOURCES.json`. Add a unit test asserting every `"source": "cc0-glb"` entry in `assets/assets_manifest.json` resolves to an existing `.glb` file on disk.
+
 ## 2. Character-to-Prop Scale & Proportion Calibration
 
 Never size a procedural or `.glb` player character in isolation. Calibrate the character's measured AABB against the room's hero furniture before locking camera framing or collision radii:
