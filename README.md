@@ -5,7 +5,7 @@ Reusable AI Agent Skills for designing, building, and polishing **3rd-person low
 > **Repository description (for GitHub About):**
 > Modular AI Agent Skills for designing and building Solo or 2-Player Offline Co-op 3rd-person low-poly Escape Room PWAs in PlayCanvas, with 4-wall cutaway architecture, PDC & co-op DAG validation, Freesound audio cleaning, mobile PWA budgets, and adaptive desktop/touch controls.
 
-## Included Skills (5)
+## Included Skills (6)
 
 | Layer | Skill | Purpose | Bundled Files |
 | :--- | :--- | :--- | :--- |
@@ -13,7 +13,8 @@ Reusable AI Agent Skills for designing, building, and polishing **3rd-person low
 | **2a. Mode — Solo** | `escape-room-solo` | Builds a single-player backward Puzzle Dependency Chart (`design/puzzle_graph.json`) with `>= 2` parallel branches, 6 core mechanics, 3-tier progressive hints, and DAG validation as a hard gate before coding. | `scripts/validate-pdc.mjs`, `references/puzzle_graph.example.json` |
 | **2b. Mode — 2P Co-op** | `escape-room-coop-offline` | Designs zero-internet 2-player asymmetric co-op escape rooms using deterministic shared seeds (`FNV-1a` + `mulberry32`), isolated role views, non-repetitive communication channels, a single-device Pass-and-Play Curtain toggle, and automated co-op DAG validation. | `scripts/validate-coop-graph.mjs`, `references/coop_puzzle_graph.example.json` |
 | **3. Controls** | `playcanvas-adaptive-controls` | Defines a hybrid desktop + mobile PWA 3rd-person diorama controller (`Idle`/`Walk`/`Run`/`Interact`, analytic 2-bone IK stride-synced gait, click/tap-to-walk, auto-walk interact, Right-Drag/`Q`·`R` 360° orbit, smart-tap floating left joystick, DPR-normalized touch look, pinch zoom, `1–9` hotkeys, Inspect tilt/reset, padded hitboxes, and diegetic world prompts). | — |
-| **4. Runtime & PWA** | `playcanvas-pwa-polish` | Enforces AABB semantic placement, **CC0 prop GLB calibration & textured room shells**, character-to-prop scale calibration, installable offline PWA packaging (manifest, icons, service worker), mobile PWA budgets (1 realtime directional key light + non-shadow NW bounce fill + ambient, static + per-wall batch groups, `<120` draw calls, DPR cap `1.5`, box colliders), Freesound MCP audio sourcing/cleaning, `localStorage` autosave, landscape prompts, and Inspect Mode camera tweening. | `scripts/clean-audio.mjs`, `references/mcp_config.windows.json`, `references/mcp_config.unix.json` |
+| **4. Tech Art & Rendering** | `playcanvas-tech-art-pipeline` | Enforces CC0 `.glb` calibration, measured interior shelf Y levels, strict semantic GLB fit, Tier-2 sculptural mechanisms (`beveledBox`, `lathe`, `cylinderBetween`, `hollowTray`), `TEXCOORD_0` checks, **procedural `64×64` IBL `envAtlas`**, realistic glass/convex optical lenses & no-IBL metal tuning, tight shadow frustum/bias, static batch `(material, castShadows)` consolidation, box colliders, character-to-prop scale ratios, and the **4-gate prop & oblique contact-sheet audit**. | — |
+| **5. Runtime & PWA** | `playcanvas-pwa-polish` | Enforces mobile PWA runtime budgets (`<120` draw calls, DPR cap `1.5`, static + per-wall batch groups), Freesound MCP audio sourcing/cleaning + **SFX cooldown/pitch jitter/gain hierarchy**, installable offline PWA packaging + **update-ready banner**, **safe-area insets, touch lock, background-tab pause, WebGL context-loss recovery, multi-level GPU disposal**, `localStorage` autosave, non-obstructive toast hygiene, and **mobile `390×844`/`844×390` Playwright gates**. | `scripts/clean-audio.mjs`, `references/mcp_config.windows.json`, `references/mcp_config.unix.json` |
 
 ## Prerequisites
 
@@ -44,7 +45,7 @@ npx skills add playcanvas/skills
 Install into your PlayCanvas project:
 
 ```bash
-# Install all 5 skills into the current project
+# Install all 6 skills into the current project
 npx skills add budhwani23/game-dev-skills
 
 # Install only what you need for a 2-player offline co-op room
@@ -52,6 +53,7 @@ npx skills add budhwani23/game-dev-skills \
   --skill escape-room-architect \
   --skill escape-room-coop-offline \
   --skill playcanvas-adaptive-controls \
+  --skill playcanvas-tech-art-pipeline \
   --skill playcanvas-pwa-polish
 
 # Install only what you need for a solo room
@@ -59,6 +61,7 @@ npx skills add budhwani23/game-dev-skills \
   --skill escape-room-architect \
   --skill escape-room-solo \
   --skill playcanvas-adaptive-controls \
+  --skill playcanvas-tech-art-pipeline \
   --skill playcanvas-pwa-polish
 
 # Install globally for your user account
@@ -114,8 +117,8 @@ The prompt runs the full pipeline:
 1. `escape-room-architect` → `design/mechanics_brief.md`, `design/room.json`, `assets/assets_manifest.json`
 2. Mode gate: **`escape-room-solo`** (`validate-pdc.mjs`) **or** **`escape-room-coop-offline`** (`validate-coop-graph.mjs`)
 3. Freesound MCP → `assets/audio/raw/` → `clean-audio.mjs` → `assets/audio/`
-4. Official `playcanvas/skills` + `playcanvas-pwa-polish` + `playcanvas-adaptive-controls`
-5. Verification with `inspect-runtime` and `verify-pixels`
+4. Official `playcanvas/skills` + `playcanvas-tech-art-pipeline` + `playcanvas-pwa-polish` + `playcanvas-adaptive-controls`
+5. Verification with `inspect-runtime`, 4-gate prop/oblique contact sheets, mobile viewport tests, and `verify-pixels`
 
 ## Bundled Helper Scripts
 
@@ -156,6 +159,8 @@ game-dev-skills/
 │   │   └── scripts/
 │   │       └── validate-coop-graph.mjs
 │   ├── playcanvas-adaptive-controls/
+│   │   └── SKILL.md
+│   ├── playcanvas-tech-art-pipeline/
 │   │   └── SKILL.md
 │   └── playcanvas-pwa-polish/
 │       ├── SKILL.md
