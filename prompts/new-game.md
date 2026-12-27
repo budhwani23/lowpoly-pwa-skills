@@ -47,6 +47,6 @@ Build a new 3rd-person low-poly Escape Room PWA in PlayCanvas using the installe
 
 5. **Verification (`inspect-runtime` + `verify-pixels`)**:
    - Run typecheck, unit tests, and production build until all pass.
-   - Run the app and verify live state, entity grounding, character proportions, `TEXCOORD_0` UV compatibility before material remapping, attached sub-part AABB seating (no floating siblings), 360° dynamic cutaway flips, real-time shadow mode, draw-call budget (`<120` at every angle), and offline PWA reload using `inspect-runtime` / headless Playwright.
-   - Visually inspect screenshots across SE/SW/NW/NE orbit angles, Inspect Mode, **close-up shots of every composite/upgraded `.glb` prop** (especially small tabletop props like lamps, locks, dials, and attached puzzle parts), and mobile viewport using `verify-pixels` / screenshot review.
+   - Run the app and verify live state, entity grounding, character proportions, `TEXCOORD_0` UV compatibility before material remapping, an **exhaustive connected-component AABB audit** across every `Prop_*` and `Decor_*` entity (asserting zero floating/detached sub-parts, including open drawers/chests/safes), 360° dynamic cutaway flips, real-time shadow mode, draw-call budget (`<120` at every angle), and offline PWA reload using `inspect-runtime` / headless Playwright.
+   - Visually inspect screenshots across SE/SW/NW/NE orbit angles, Inspect Mode, **a full prop close-up contact sheet (including open states of drawers/chests/display cases)** covering 100% of `Prop_*` and `Decor_*` entities, and mobile viewport using `verify-pixels` / screenshot review.
    - Update `.context/HANDOFF.md` with verified status and remaining work.
