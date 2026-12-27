@@ -1,4 +1,4 @@
-# game-dev-skills
+# lowpoly-pwa-skills
 
 Reusable AI Agent Skills for designing, building, and polishing **3rd-person low-poly Escape Room PWAs in PlayCanvas** — cleanly split into **mode-agnostic spatial design**, **Solo vs. 2-Player Offline Co-op puzzle modes**, and **PlayCanvas Engine controls & PWA polish**. Compatible with `npx skills add` (`skills.sh`) and coding agents such as Antigravity, Claude Code, Cursor, Codex, and OpenCode.
 
@@ -46,10 +46,10 @@ Install into your PlayCanvas project:
 
 ```bash
 # Install all 6 skills into the current project
-npx skills add budhwani23/game-dev-skills
+npx skills add budhwani23/lowpoly-pwa-skills
 
 # Install only what you need for a 2-player offline co-op room
-npx skills add budhwani23/game-dev-skills \
+npx skills add budhwani23/lowpoly-pwa-skills \
   --skill escape-room-architect \
   --skill escape-room-coop-offline \
   --skill playcanvas-adaptive-controls \
@@ -57,7 +57,7 @@ npx skills add budhwani23/game-dev-skills \
   --skill playcanvas-pwa-polish
 
 # Install only what you need for a solo room
-npx skills add budhwani23/game-dev-skills \
+npx skills add budhwani23/lowpoly-pwa-skills \
   --skill escape-room-architect \
   --skill escape-room-solo \
   --skill playcanvas-adaptive-controls \
@@ -65,7 +65,7 @@ npx skills add budhwani23/game-dev-skills \
   --skill playcanvas-pwa-polish
 
 # Install globally for your user account
-npx skills add budhwani23/game-dev-skills -g
+npx skills add budhwani23/lowpoly-pwa-skills -g
 ```
 
 **Manual fallback:** Copy the folders under `skills/` into your project's `.agents/skills/` (or `.claude/skills/`).
@@ -138,7 +138,7 @@ node .agents/skills/playcanvas-pwa-polish/scripts/clean-audio.mjs
 ## Repository Structure
 
 ```text
-game-dev-skills/
+lowpoly-pwa-skills/
 ├── prompts/
 │   └── new-game.md
 ├── skills/
