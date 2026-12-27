@@ -40,19 +40,22 @@ Use this skill at the start of **every** escape room project — **Solo or 2-Pla
 
 Copy `references/assets_manifest.example.json` to `assets/assets_manifest.json` as a starter schema for character and prop calibration metadata. Express every placement using semantic anchors (`floor`, `onTopOf`, `wall`) relative to room dimensions (`ROOM_HALF`) and measured AABBs — **never hardcode guessed Y heights or drift-prone world offsets**.
 
-### CC0-First 3D Asset Sourcing Rule (No Primitive-Box Furniture)
+### 2-Tier CC0-First & Sculptural Asset Sourcing Rule (No Raw Sharp-Box Props)
 
-- **Pull real CC0 1.0 `.glb` models FIRST** for the player character **and** all standard room furniture and decor (desks, chairs, armchairs, stools, benches, bookcases, cabinets, side tables, nightstands, lamps, fireplaces, doors, plants, books, chests).
-- **Vetted zero-login CC0 low-poly sources** that match stylistically:
-  - **Quaternius** — `Ultimate Modular Men/Women` (characters), `House Interior Pack`, `Modular Dungeon Pack`, `Medieval Village Pack` (furniture & interior props)
-  - **Kenney** — `Furniture Kit`, `Retro Urban` / `Sci-Fi Kits` (clean crisp low-poly furniture)
-  - **KayKit** — `Adventurers`, `Dungeon Remastered` (stylized characters & dungeon props)
+- **Vetted zero-login low-poly CC0 1.0 sources:**
+  - **Quaternius** — `Ultimate Modular Men/Women` (characters), `House Interior Pack`, `Modular Dungeon Pack`, `Medieval Village Pack`, `Survival Pack`
+  - **Kenney** — `Furniture Kit`, `Retro Urban`, `Castle Kit`, `Sci-Fi Kits`
+  - **KayKit** (`KayKit-Game-Assets` on GitHub) — `Dungeon Remastered` (self-contained `.gltf.glb` arches, banners, candles, keys, chests), `Furniture Bits`, `Adventurers`, `Space Base Bits`, `Medieval Hexagon`
   - **Poly Pizza** — filter strictly to `CC0` license
-- **No primitive-box placeholder furniture:** Never build standard desks, chairs, bookcases, lamps, doors, or fireplaces out of raw `box`/`cylinder` primitives when a matching CC0 `.glb` exists. Reserve PlayCanvas primitives strictly for:
-  1. **Room architecture shells** (floors, cutaway walls, baseboards, plinth rims, window frames) — **which must use subtle procedural or CC0 surface textures** (wood planks, plaster, woven rug), never flat untextured plastic slabs.
-  2. **Bespoke moving puzzle mechanisms and `DynamicTextureSurface` clue panels** (orrery rings, carillon bells, valve manifolds, astrolabe dials, switchboard tiles, keypad readouts) mounted onto or into the CC0 `.glb` furniture.
+  - **Open Source 3D Assets** (`opensource3dassets.com`, CC0 `.glb`)
+  - **Poly Haven** (3D Models API, CC0 `.glb`)
+  - **Devils Workshop** & **`madjin/awesome-cc0`** — curated public-domain low-poly packs
+- **Tier 1 — CC0-First Everything:** Audit and replace *every* furniture, architectural, and decor asset that has a matching CC0 `.glb` — not just desks and chairs, but **windows, round portholes, archways, wall banners/tapestries, bells, candles, doors, cabinets, lamps, fireplaces, plants, books, and chests** — before writing any custom geometry.
+- **Tier 2 — Sculptural Custom Mechanisms Only (No Raw Sharp Boxes):** Reserve PlayCanvas-generated meshes strictly for:
+  1. **Room architecture shells** (floors, cutaway walls, baseboards, plinth rims) — using subtle procedural or CC0 surface textures, never flat untextured plastic slabs.
+  2. **Bespoke moving puzzle mechanisms and `DynamicTextureSurface` clue frames** with no CC0 equivalent. Never build custom housings, domes, bells, horns, pedestals, or anvils out of raw sharp `BoxGeometry` or straight single-segment cones — use **`beveledBoxMesh`**, **`latheMesh`**, and **`extrudedProfileMesh`** (clean normals + UVs, 1 draw call per mesh) paired with procedural brushed-metal / riveted-iron detail textures.
 - **No Orphaned Legacy Primitives on Swapped Props:** When replacing a primitive prop with a CC0 `.glb`, delete legacy decorative/indicator primitives (old lamp bulbs, knobs, legs, shelves) if the `.glb` already models that sub-part; bind dynamic visuals directly to the `.glb` sub-mesh slot or anchor attached puzzle hardware to the measured sub-mesh AABB inside the `.glb`'s rotated local frame.
-- **Manifest Schema:** Every character and furniture entry in `assets/assets_manifest.json` must declare `"source": "cc0-glb"`, `"license": "CC0"`, `"pack"`, and `"file"`. Reserve `"source": "procedural-mechanism"` solely for custom animated puzzle hardware.
+- **Manifest Schema:** Every character and furniture/decor entry in `assets/assets_manifest.json` must declare `"source": "cc0-glb"`, `"license": "CC0"`, `"pack"`, and `"file"`. Reserve `"source": "procedural-mechanism"` solely for custom animated puzzle hardware.
 
 ### Ergonomic Furniture & Sightline Rules
 
